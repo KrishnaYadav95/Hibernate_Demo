@@ -37,4 +37,13 @@ public class student {
     public void setStudentClass(String studentClass) {
         this.studentClass = studentClass;
     }
+
+    @Override
+    public String toString() {
+        return "student{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", studentClass='" + studentClass + '\'' +
+                '}';
+    }
 }
