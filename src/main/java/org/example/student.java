@@ -1,9 +1,6 @@
 package org.example;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 @Entity// this annotation this class is allowing to send data to database
 @Table(name="Student_table")
@@ -12,8 +9,15 @@ public class student {
     private int id;
     @Column(name="First_name")
     private String name;
+    @Column(name="studentClass")
     private String studentClass;
-
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "engMarks", column = @Column(name = "engMarks")),
+            @AttributeOverride(name = "mathMarks", column = @Column(name = "mathMarks")),
+            @AttributeOverride(name = "compMarks", column = @Column(name = "compMarks"))
+    })
+    private marks student_marks;
     public int getId() {
         return id;
     }
@@ -45,5 +49,13 @@ public class student {
                 ", name='" + name + '\'' +
                 ", studentClass='" + studentClass + '\'' +
                 '}';
+    }
+
+    public marks getStudent_marks() {
+        return student_marks;
+    }
+
+    public void setStudent_marks(marks student_marks) {
+        this.student_marks = student_marks;
     }
 }
